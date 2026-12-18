@@ -1,0 +1,9 @@
+__pycache__/
+.pytest_cache/
+.DS_Store
+
+# Local training pairs, teacher logs and derived analysis caches.
+labels/data/
+labels/logs/*
+!labels/logs/terra_answers.json
+.DS_Store

@@ -1,0 +1,65 @@
+run,arm,seed,steps,step,start,roles
+20261221-183914,correct50,0,50,50,yes,
+20261221-183914,rign30,0,50,50,yes,
+20261221-183914,rps10,0,50,50,yes,
+20261221-183914,rps90,0,50,50,yes,orders
+20261221-183914,sft,0,50,50,yes,orders
+20261221-183934,correct30,0,50,50,yes,
+20261221-183934,rign10,0,50,50,yes,
+20261221-183934,rps70,0,50,50,yes,
+20261221-183934,sampled,0,50,50,yes,orders
+20261221-183954,correct70,0,50,50,yes,
+20261221-183954,rign50,0,50,50,yes,
+20261221-183954,rign90,0,50,50,yes,
+20261221-183954,rps30,0,50,50,yes,
+20261221-184014,correct10,0,50,50,yes,
+20261221-184014,correct90,0,50,50,yes,
+20261221-184014,rign70,0,50,50,yes,
+20261221-184014,rps50,0,50,50,yes,orders
+20261221-201044,rps50-shuffle,0,50,50,yes,orders
+20261221-201044,rps90-shuffle,0,50,50,yes,orders
+20261221-201044,sampled-shuffle,0,50,50,yes,orders
+20261221-201044,sft-shuffle,0,50,50,yes,orders
+20261221-201059,correct100,0,50,50,yes,
+20261221-201059,rign100,0,50,50,yes,
+20261221-201059,rps100,0,50,50,yes,
+20261221-201059,rps90-reverse,0,50,50,yes,orders
+20261221-201618,rps90-entropy,0,50,50,yes,orders
+20261221-201618,rps90-entropyrev,0,50,50,yes,orders
+20261221-210348,rps50-reverse,0,50,50,yes,orders
+20261221-210348,sampled-reverse,0,50,50,yes,orders
+20261221-210348,sft-entropy,0,50,50,yes,orders
+20261221-210348,sft-entropyrev,0,50,50,yes,orders
+20261221-210348,sft-reverse,0,50,50,yes,orders
+20261221-210428,correct50-shuffle,0,50,50,yes,
+20261221-210428,rign50-shuffle,0,50,50,yes,
+20261221-210448,rps50-shuffle,0,150,150,yes,
+20261221-210850,rps50-shuffle,1,50,50,yes,orders
+20261221-210850,sampled-shuffle,1,50,50,yes,orders
+20261221-224333,sampled-shuffle,0,300,300,yes,shares vs_sft grid
+20261221-224345,rign10-shuffle,0,300,300,yes,shares vs_sft
+20261221-224357,rign25-shuffle,0,300,300,yes,shares vs_sft
+20261221-224409,rign50-shuffle,0,300,300,yes,shares vs_sft grid
+20261221-224421,rign75-shuffle,0,300,300,yes,shares vs_sft
+20261221-224433,rign90-shuffle,0,300,300,yes,shares vs_sft
+20261221-224445,rign100-shuffle,0,300,300,yes,shares vs_sft grid
+20261221-224502,correct10-shuffle,0,300,300,yes,shares vs_sft
+20261221-224745,correct25-shuffle,0,300,300,yes,shares vs_sft
+20261221-224809,correct50-shuffle,0,300,300,yes,shares vs_sft grid
+20261221-224922,correct100-shuffle,0,300,300,yes,shares vs_sft grid
+20261221-225145,correct90-shuffle,0,300,300,yes,shares vs_sft
+20261221-225712,rps50-spread,0,50,50,yes,orders
+20261221-225712,rps50-spreadrev,0,50,50,yes,orders
+20261221-225712,sft-spread,0,50,50,yes,orders
+20261221-225712,sft-spreadrev,0,50,50,yes,orders
+20261221-231711,correct75-shuffle,0,300,300,yes,shares vs_sft
+20261222-012251,sft-shuffle,0,614,300,yes,sft_baseline grid
+20261222-012311,rps10-shuffle,0,300,300,yes,shares vs_sft
+20261222-012331,rps50-shuffle,0,300,300,yes,shares vs_sft grid
+20261222-012351,rps90-shuffle,0,300,300,yes,shares vs_sft
+20261222-012411,rps100-shuffle,0,300,300,yes,shares vs_sft grid
+20261222-012432,correct80-shuffle,0,300,300,yes,shares vs_sft
+20261222-012455,correct95-shuffle,0,300,300,yes,shares vs_sft
+20261222-013924,terra50-shuffle,0,300,300,yes,
+20261222-022341,terrapost50-shuffle,0,300,300,yes,grid
+20261222-022406,terra100-shuffle,0,300,300,yes,grid
