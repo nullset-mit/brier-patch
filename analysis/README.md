@@ -90,7 +90,7 @@ probabilities or vote shares.
 | `option` | Token probabilities | All | Normalize A–D at the first answer token and average over option orders. |
 | `p_true` | Token probabilities | All | Ask “Is this level correct?” for each level and normalize the four [P(True)](https://arxiv.org/abs/2207.05221) scores. |
 | `sampled` | Sampling | All | For [self-consistency](https://arxiv.org/abs/2203.11171), count ten answers and keep all four vote shares. Add half a vote per level before normalizing. |
-| `verbalized` | Verbalized | All | Ask for a [full distribution](https://aclanthology.org/2025.naacl-long.2.pdf#page=3) in JSON. |
+| `verbalized` | Verbalized | All | Ask for a [full distribution](https://arxiv.org/abs/2410.06707) in JSON. |
 | `stated_confidence` | Verbalized | Top 1 | Ask for a level, then [ask for confidence](https://aclanthology.org/2023.emnlp-main.330.pdf#page=4) in that answer from 0 to 1. |
 | `stated_binned` | Verbalized | Top 1 | Same follow-up, restricted to 0.05, 0.15, …, 0.95. |
 

@@ -6,4 +6,3 @@ __pycache__/
 labels/data/
 labels/logs/*
 !labels/logs/terra_answers.json
-.DS_Store

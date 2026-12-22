@@ -68,9 +68,9 @@ odds cannot generally undo.
 
 **Each model did better on the prompt it trained with.** Option SFT
 scores the probabilities of A–D immediately. Post-rationale distribution
-optimization (PRDO) scores the probabilities of 0–3 after the model
+optimization ([PRDO](https://arxiv.org/abs/2609.38850)) scores the probabilities of 0–3 after the model
 writes an explanation. Reinforcement learning for calibrated decisions
-(RLCD) also rewards explanations that lead to a good forecast.
+([RLCD](../README.md#what-changes-during-training)) also rewards explanations that lead to a good forecast.
 
 We tried both prompts on the same 1,000 gold pairs. Each cell gives
 **accuracy / temperature-scaled log loss**. We used the first explanation
@@ -146,6 +146,10 @@ uniform guessing.
 | Option SFT | 0.65 | 60% | **0.40** |
 | Option SFT + Brier PRDO | **0.74** | **67%** | 0.47 |
 
+Option SFT's 60% exact match comes from the same checkpoint as the 67.1%
+in the README's loss table, read from its written answer instead of the
+A–D probabilities.
+
 [Run the benchmark recipe](../TRAINING.md#run-the-benchmark-recipe)
 
 ## Written confidence improved in the format we trained
@@ -162,8 +166,9 @@ These methods reward the text the model writes.
 - [RLCR](https://arxiv.org/abs/2507.16806) rewards both a correct answer
   and a good confidence estimate. The model can change both. A KL
   penalty limits how far it moves from the starting model.
-- [Multi-RLCR](https://arxiv.org/abs/2603.24844) asks for all four
-  probabilities. With one correct level, our reward is `1 − Brier/4`.
+- [Multi-answer RLCR](https://arxiv.org/abs/2603.24844) rewards several answers, each with a
+  confidence, using correctness minus a multi-answer Brier penalty. Our adaptation asks for one
+  probability per level instead, and with one correct level our reward is `1 − Brier/4`.
 
 The table reports **binary Brier loss** for whether the chosen level
 matched Jev's label at the first and last validation checks.
@@ -178,7 +183,7 @@ matched Jev's label at the first and last validation checks.
 The checks could lag training by one adapter update, so the endpoints
 are approximate. The lower confidence losses did not translate into a
 clear advantage over option SFT on four-level gold log loss after fitting
-temperature and level biases. In the final Multi-RLCR validation check,
+temperature and level biases. In the final Multi-answer RLCR validation check,
 the model's highest probability was 1.0 on 175 pairs and 0.5 on the
 other 104.
 
@@ -193,7 +198,7 @@ over one pass from option SFT, without a KL penalty.
 |---|---:|---:|
 | RLVR | 2,507 | 695 (28%) |
 | RLCR Brier | 2,507 | 2,329 (93%) |
-| Multi-RLCR | 2,507 | 1,260 (50%) |
+| Multi-answer RLCR | 2,507 | 1,260 (50%) |
 | PRDO, one complete pass | 2,507 | 2,507 (100% by design) |
 
 RLCR kept 1,608 groups where the replies agreed on correctness but
@@ -215,7 +220,7 @@ The other experiments use the following job folders.
 | `20261218-125704`, `20261218-130335` | Option SFT after reasoning and RLVR from SFT, then RLCR log without KL |
 | `20261218-130538` | PRDO Brier and log from option SFT |
 | `20261218-143510` | Base, RLVR from base and PRDO log from base |
-| `20261220-061506`, `20261220-063239`, `20261220-070414` | Multi-RLCR, Rewarding Doubt and RLCD stage 2 respectively |
+| `20261220-061506`, `20261220-063239`, `20261220-070414` | Multi-answer RLCR, Rewarding Doubt and RLCD stage 2 respectively |
 | `20261221-014435` | PRDO log from base at 300 steps, before and after 100 steps of RLCD |
 | `20261221-014408` | PRDO with RPS and RIGN from base |
 

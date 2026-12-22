@@ -53,7 +53,7 @@ digit logits at the answer position. There are two ways to learn from
 the resulting forecast.
 
 1. **Use the explanation.** Post-rationale distribution optimization
-   (PRDO) treats the sampled words as fixed. The model still attends to
+   ([PRDO](https://arxiv.org/abs/2609.38850)) treats the sampled words as fixed. The model still attends to
    them when it predicts the answer. Backpropagation through that prediction
    updates the weights that process those words. The [gradient test](tests/test_prdo.py)
    checks that the loss reaches an earlier input embedding.
@@ -69,6 +69,9 @@ For input `x`, let `r` be a sampled rationale, `L` its forecast loss and
 ```text
 E[ gradient(L with r fixed) + (L − b) × gradient(log P(r | x)) ]
 ```
+
+This split into a pathwise term and a score-function term with a leave-one-out
+baseline follows Section 3.1 of [Gao et al. (2026), v1](https://arxiv.org/abs/2609.38850v1).
 
 PRDO uses the first term. The second is the REINFORCE estimate for choosing
 the rationale when the reward is `−L`. A loss below the baseline encourages

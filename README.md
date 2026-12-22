@@ -52,7 +52,7 @@ evaluated only a few ways. Different cells can have different winners.
 
 | Common name | [Elicitation](https://aclanthology.org/2026.findings-acl.1671.pdf#page=2) | Levels | Format | Checkpoints | Log loss ↓ | Accuracy ↑ | RPS ↓ |
 |---|---|---|---|---:|---:|---:|---:|
-| [First-token probabilities](https://arxiv.org/abs/2402.14499) | Token probabilities | All | A–D together | 40 | **0.753** | **68.2%** | **0.255** |
+| [First-token probabilities](https://arxiv.org/abs/2210.12353)² | Token probabilities | All | A–D together | 40 | **0.753** | **68.2%** | **0.255** |
 | [P(True)](https://arxiv.org/abs/2207.05221) | Token probabilities | All | True/false per level | 34 | 1.063 | 57.0% | 0.418 |
 | [Self-consistency](https://arxiv.org/abs/2203.11171) | Sampling | All | Vote shares from 10 answers | 37 | 0.831 | 67.0% | 0.274 |
 | [Verbalized distribution](https://arxiv.org/abs/2410.06707) | Verbalized | All | Four probabilities | 34 | 1.178 | 55.1% | 0.402 |
@@ -68,6 +68,12 @@ only. We split the rest equally for scoring, so level 2 at 85% gives
 
 ¹ With **binned confidence**, the model chooses one of ten values by writing
 a single digit, such as `8` for 85%.
+
+² Reading the letter probabilities skips the model's written answer. [Wang et al. (2024)](https://arxiv.org/abs/2402.14499)
+found the two often disagree in instruction-tuned models. Our numbers point the same way, though
+the prompts differ: the log-loss SFT model is 67.1% accurate from the A–D readout (Section 2) and
+60% exact when it writes its answer on HedBench's plain-answer prompt
+([details](reports/calibration_methods.md#what-if-we-only-need-one-answer)).
 
 [Scores by checkpoint](reports/elicitation.csv) · [Scoring and inclusion rules](analysis/README.md#six-elicitation-methods) · [Winning recipes](analysis/README.md#which-sft-recipe-won-each-cell)
 
@@ -130,17 +136,22 @@ We first trained the judge on English pairs using RIGN. A 25-step warm-up
 then taught it to answer after writing an explanation (a *rationale*).
 Every row starts from that checkpoint.
 
+PRDO and the two-stage "calibrate, then reinforce" recipe come from
+[Gao et al. (2026)](https://arxiv.org/abs/2609.38850). The name RLCD comes from
+[TypeSafe AI](https://typesafe.ai/), whose training procedure for Jev is unpublished; our RLCD
+runs are our own implementation of rewarding rationales with a proper score, not TypeSafe's method.
+
 | Training method | What the model learns |
 |---|---|
 | Direct option SFT | Predict the four probabilities immediately. |
 | Post-rationale distribution optimization (PRDO) | Predict the probabilities after each sampled rationale, holding its text fixed. |
 | Reinforcement learning with verifiable rewards (RLVR) | Favor rationales that lead to a correct top choice. |
-| Reinforcement learning for calibrated decisions (RLCD) | Favor rationales that lead to a good forecast, measured by low RIGN or RPS. |
+| Reinforcement learning for calibrated decisions (RLCD) | Favor rationales that lead to a good forecast, measured by low RIGN or RPS (our implementation; see note above). |
 | Terra distillation | Imitate explanations from a teacher model, Terra, when it agrees with Jev's label. |
 
 The warm-up uses PRDO. In the RL runs we then reward the rationale, as in
-[OpenJev-RLCD](https://arxiv.org/html/2609.38850v1#S3). At **50% rationale
-share**, the rationale and RIGN answer gradients have equal size. At
+the second stage of [Gao et al. (2026)](https://arxiv.org/abs/2609.38850v1).
+At **50% rationale share**, the rationale and RIGN answer gradients have equal size. At
 **100%**, the rationale alone sets the direction of the update.
 
 ### Does the model need to reason at evaluation?
